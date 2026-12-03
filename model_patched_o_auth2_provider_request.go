@@ -3,7 +3,7 @@ authentik
 
 Making authentication simple.
 
-API version: 2026.11.0-rc3
+API version: 2026.11.0
 Contact: hello@goauthentik.io
 */
 
@@ -41,6 +41,10 @@ type PatchedOAuth2ProviderRequest struct {
 	RefreshTokenValidity *string `json:"refresh_token_validity,omitempty"`
 	// When refreshing a token, if the refresh token is valid for less than this duration, it will be renewed. When set to seconds=0, token will always be renewed. (Format: hours=1;minutes=2;seconds=3).
 	RefreshTokenThreshold *string `json:"refresh_token_threshold,omitempty"`
+	// When a refresh token which has already been rotated is used again, revoke all refresh and access tokens issued from the same authorization. Reuse indicates that the token may have been stolen.
+	RefreshTokenRevokeFamilyOnReuse *bool `json:"refresh_token_revoke_family_on_reuse,omitempty"`
+	// Allow the most recently rotated refresh token to be used again for this duration without revoking its family, for clients which retry or send concurrent refresh requests. Only applies when revoking the family on reuse is enabled. (Format: hours=1;minutes=2;seconds=3).
+	RefreshTokenReuseGracePeriod *string `json:"refresh_token_reuse_grace_period,omitempty"`
 	// Include User claims from scopes in the id_token, for applications that don't access the userinfo endpoint.
 	IncludeClaimsInIdToken *bool `json:"include_claims_in_id_token,omitempty"`
 	// Key used to sign the tokens.
@@ -506,6 +510,70 @@ func (o *PatchedOAuth2ProviderRequest) SetRefreshTokenThreshold(v string) {
 	o.RefreshTokenThreshold = &v
 }
 
+// GetRefreshTokenRevokeFamilyOnReuse returns the RefreshTokenRevokeFamilyOnReuse field value if set, zero value otherwise.
+func (o *PatchedOAuth2ProviderRequest) GetRefreshTokenRevokeFamilyOnReuse() bool {
+	if o == nil || IsNil(o.RefreshTokenRevokeFamilyOnReuse) {
+		var ret bool
+		return ret
+	}
+	return *o.RefreshTokenRevokeFamilyOnReuse
+}
+
+// GetRefreshTokenRevokeFamilyOnReuseOk returns a tuple with the RefreshTokenRevokeFamilyOnReuse field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PatchedOAuth2ProviderRequest) GetRefreshTokenRevokeFamilyOnReuseOk() (*bool, bool) {
+	if o == nil || IsNil(o.RefreshTokenRevokeFamilyOnReuse) {
+		return nil, false
+	}
+	return o.RefreshTokenRevokeFamilyOnReuse, true
+}
+
+// HasRefreshTokenRevokeFamilyOnReuse returns a boolean if a field has been set.
+func (o *PatchedOAuth2ProviderRequest) HasRefreshTokenRevokeFamilyOnReuse() bool {
+	if o != nil && !IsNil(o.RefreshTokenRevokeFamilyOnReuse) {
+		return true
+	}
+
+	return false
+}
+
+// SetRefreshTokenRevokeFamilyOnReuse gets a reference to the given bool and assigns it to the RefreshTokenRevokeFamilyOnReuse field.
+func (o *PatchedOAuth2ProviderRequest) SetRefreshTokenRevokeFamilyOnReuse(v bool) {
+	o.RefreshTokenRevokeFamilyOnReuse = &v
+}
+
+// GetRefreshTokenReuseGracePeriod returns the RefreshTokenReuseGracePeriod field value if set, zero value otherwise.
+func (o *PatchedOAuth2ProviderRequest) GetRefreshTokenReuseGracePeriod() string {
+	if o == nil || IsNil(o.RefreshTokenReuseGracePeriod) {
+		var ret string
+		return ret
+	}
+	return *o.RefreshTokenReuseGracePeriod
+}
+
+// GetRefreshTokenReuseGracePeriodOk returns a tuple with the RefreshTokenReuseGracePeriod field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PatchedOAuth2ProviderRequest) GetRefreshTokenReuseGracePeriodOk() (*string, bool) {
+	if o == nil || IsNil(o.RefreshTokenReuseGracePeriod) {
+		return nil, false
+	}
+	return o.RefreshTokenReuseGracePeriod, true
+}
+
+// HasRefreshTokenReuseGracePeriod returns a boolean if a field has been set.
+func (o *PatchedOAuth2ProviderRequest) HasRefreshTokenReuseGracePeriod() bool {
+	if o != nil && !IsNil(o.RefreshTokenReuseGracePeriod) {
+		return true
+	}
+
+	return false
+}
+
+// SetRefreshTokenReuseGracePeriod gets a reference to the given string and assigns it to the RefreshTokenReuseGracePeriod field.
+func (o *PatchedOAuth2ProviderRequest) SetRefreshTokenReuseGracePeriod(v string) {
+	o.RefreshTokenReuseGracePeriod = &v
+}
+
 // GetIncludeClaimsInIdToken returns the IncludeClaimsInIdToken field value if set, zero value otherwise.
 func (o *PatchedOAuth2ProviderRequest) GetIncludeClaimsInIdToken() bool {
 	if o == nil || IsNil(o.IncludeClaimsInIdToken) {
@@ -897,6 +965,12 @@ func (o PatchedOAuth2ProviderRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RefreshTokenThreshold) {
 		toSerialize["refresh_token_threshold"] = o.RefreshTokenThreshold
 	}
+	if !IsNil(o.RefreshTokenRevokeFamilyOnReuse) {
+		toSerialize["refresh_token_revoke_family_on_reuse"] = o.RefreshTokenRevokeFamilyOnReuse
+	}
+	if !IsNil(o.RefreshTokenReuseGracePeriod) {
+		toSerialize["refresh_token_reuse_grace_period"] = o.RefreshTokenReuseGracePeriod
+	}
 	if !IsNil(o.IncludeClaimsInIdToken) {
 		toSerialize["include_claims_in_id_token"] = o.IncludeClaimsInIdToken
 	}
@@ -962,6 +1036,8 @@ func (o *PatchedOAuth2ProviderRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "access_token_validity")
 		delete(additionalProperties, "refresh_token_validity")
 		delete(additionalProperties, "refresh_token_threshold")
+		delete(additionalProperties, "refresh_token_revoke_family_on_reuse")
+		delete(additionalProperties, "refresh_token_reuse_grace_period")
 		delete(additionalProperties, "include_claims_in_id_token")
 		delete(additionalProperties, "signing_key")
 		delete(additionalProperties, "encryption_key")

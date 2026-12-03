@@ -26,6 +26,8 @@ Name | Type | Description | Notes
 **AccessTokenValidity** | Pointer to **string** | Tokens not valid on or after current time + this value (Format: hours&#x3D;1;minutes&#x3D;2;seconds&#x3D;3). | [optional] 
 **RefreshTokenValidity** | Pointer to **string** | Tokens not valid on or after current time + this value (Format: hours&#x3D;1;minutes&#x3D;2;seconds&#x3D;3). | [optional] 
 **RefreshTokenThreshold** | Pointer to **string** | When refreshing a token, if the refresh token is valid for less than this duration, it will be renewed. When set to seconds&#x3D;0, token will always be renewed. (Format: hours&#x3D;1;minutes&#x3D;2;seconds&#x3D;3). | [optional] 
+**RefreshTokenRevokeFamilyOnReuse** | Pointer to **bool** | When a refresh token which has already been rotated is used again, revoke all refresh and access tokens issued from the same authorization. Reuse indicates that the token may have been stolen. | [optional] 
+**RefreshTokenReuseGracePeriod** | Pointer to **string** | Allow the most recently rotated refresh token to be used again for this duration without revoking its family, for clients which retry or send concurrent refresh requests. Only applies when revoking the family on reuse is enabled. (Format: hours&#x3D;1;minutes&#x3D;2;seconds&#x3D;3). | [optional] 
 **IncludeClaimsInIdToken** | Pointer to **bool** | Include User claims from scopes in the id_token, for applications that don&#39;t access the userinfo endpoint. | [optional] 
 **SigningKey** | Pointer to **NullableString** | Key used to sign the tokens. | [optional] 
 **EncryptionKey** | Pointer to **NullableString** | Key used to encrypt the tokens. When set, tokens will be encrypted and returned as JWEs. | [optional] 
@@ -595,6 +597,56 @@ SetRefreshTokenThreshold sets RefreshTokenThreshold field to given value.
 `func (o *OAuth2Provider) HasRefreshTokenThreshold() bool`
 
 HasRefreshTokenThreshold returns a boolean if a field has been set.
+
+### GetRefreshTokenRevokeFamilyOnReuse
+
+`func (o *OAuth2Provider) GetRefreshTokenRevokeFamilyOnReuse() bool`
+
+GetRefreshTokenRevokeFamilyOnReuse returns the RefreshTokenRevokeFamilyOnReuse field if non-nil, zero value otherwise.
+
+### GetRefreshTokenRevokeFamilyOnReuseOk
+
+`func (o *OAuth2Provider) GetRefreshTokenRevokeFamilyOnReuseOk() (*bool, bool)`
+
+GetRefreshTokenRevokeFamilyOnReuseOk returns a tuple with the RefreshTokenRevokeFamilyOnReuse field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRefreshTokenRevokeFamilyOnReuse
+
+`func (o *OAuth2Provider) SetRefreshTokenRevokeFamilyOnReuse(v bool)`
+
+SetRefreshTokenRevokeFamilyOnReuse sets RefreshTokenRevokeFamilyOnReuse field to given value.
+
+### HasRefreshTokenRevokeFamilyOnReuse
+
+`func (o *OAuth2Provider) HasRefreshTokenRevokeFamilyOnReuse() bool`
+
+HasRefreshTokenRevokeFamilyOnReuse returns a boolean if a field has been set.
+
+### GetRefreshTokenReuseGracePeriod
+
+`func (o *OAuth2Provider) GetRefreshTokenReuseGracePeriod() string`
+
+GetRefreshTokenReuseGracePeriod returns the RefreshTokenReuseGracePeriod field if non-nil, zero value otherwise.
+
+### GetRefreshTokenReuseGracePeriodOk
+
+`func (o *OAuth2Provider) GetRefreshTokenReuseGracePeriodOk() (*string, bool)`
+
+GetRefreshTokenReuseGracePeriodOk returns a tuple with the RefreshTokenReuseGracePeriod field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRefreshTokenReuseGracePeriod
+
+`func (o *OAuth2Provider) SetRefreshTokenReuseGracePeriod(v string)`
+
+SetRefreshTokenReuseGracePeriod sets RefreshTokenReuseGracePeriod field to given value.
+
+### HasRefreshTokenReuseGracePeriod
+
+`func (o *OAuth2Provider) HasRefreshTokenReuseGracePeriod() bool`
+
+HasRefreshTokenReuseGracePeriod returns a boolean if a field has been set.
 
 ### GetIncludeClaimsInIdToken
 

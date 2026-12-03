@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **ResponseErrors** | Pointer to [**map[string][]ErrorDetail**](array.md) |  | [optional] 
 **To** | **string** |  | 
 **FinalRedirect** | Pointer to **bool** |  | [optional] [default to false]
+**ContinuousLoginHold** | Pointer to **bool** |  | [optional] 
 **ClientId** | **string** |  | 
 **Scope** | **string** |  | 
 **RedirectUri** | **string** |  | 
@@ -155,6 +156,31 @@ SetFinalRedirect sets FinalRedirect field to given value.
 `func (o *LoginChallengeTypes) HasFinalRedirect() bool`
 
 HasFinalRedirect returns a boolean if a field has been set.
+
+### GetContinuousLoginHold
+
+`func (o *LoginChallengeTypes) GetContinuousLoginHold() bool`
+
+GetContinuousLoginHold returns the ContinuousLoginHold field if non-nil, zero value otherwise.
+
+### GetContinuousLoginHoldOk
+
+`func (o *LoginChallengeTypes) GetContinuousLoginHoldOk() (*bool, bool)`
+
+GetContinuousLoginHoldOk returns a tuple with the ContinuousLoginHold field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetContinuousLoginHold
+
+`func (o *LoginChallengeTypes) SetContinuousLoginHold(v bool)`
+
+SetContinuousLoginHold sets ContinuousLoginHold field to given value.
+
+### HasContinuousLoginHold
+
+`func (o *LoginChallengeTypes) HasContinuousLoginHold() bool`
+
+HasContinuousLoginHold returns a boolean if a field has been set.
 
 ### GetClientId
 

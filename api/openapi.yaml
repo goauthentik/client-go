@@ -7,7 +7,7 @@ info:
     name: MIT
     url: https://github.com/goauthentik/authentik/blob/main/LICENSE
   title: authentik
-  version: 2026.11.0-rc3
+  version: 2026.11.0
 servers:
 - url: /api/v3
 paths:
@@ -55675,6 +55675,7 @@ components:
             message: message
           - level: debug
             message: message
+          continuous_login_hold: true
         component: ak-stage-access-denied
         response_errors:
           key:
@@ -59860,6 +59861,7 @@ components:
           message: message
         - level: debug
           message: message
+        continuous_login_hold: true
       properties:
         title:
           type: string
@@ -59877,6 +59879,8 @@ components:
           items:
             $ref: "#/components/schemas/FlowMessage"
           type: array
+        continuous_login_hold:
+          type: boolean
       required:
       - cancel_url
       - layout
@@ -69507,6 +69511,8 @@ components:
         access_token_validity: access_token_validity
         refresh_token_validity: refresh_token_validity
         refresh_token_threshold: refresh_token_threshold
+        refresh_token_revoke_family_on_reuse: true
+        refresh_token_reuse_grace_period: refresh_token_reuse_grace_period
         include_claims_in_id_token: true
         signing_key: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         encryption_key: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
@@ -69621,6 +69627,17 @@ components:
             \ less than this duration, it will be renewed. When set to seconds=0,\
             \ token will always be renewed. (Format: hours=1;minutes=2;seconds=3)."
           type: string
+        refresh_token_revoke_family_on_reuse:
+          description: "When a refresh token which has already been rotated is used\
+            \ again, revoke all refresh and access tokens issued from the same authorization.\
+            \ Reuse indicates that the token may have been stolen."
+          type: boolean
+        refresh_token_reuse_grace_period:
+          description: "Allow the most recently rotated refresh token to be used again\
+            \ for this duration without revoking its family, for clients which retry\
+            \ or send concurrent refresh requests. Only applies when revoking the\
+            \ family on reuse is enabled. (Format: hours=1;minutes=2;seconds=3)."
+          type: string
         include_claims_in_id_token:
           description: "Include User claims from scopes in the id_token, for applications\
             \ that don't access the userinfo endpoint."
@@ -69709,6 +69726,8 @@ components:
         access_token_validity: access_token_validity
         refresh_token_validity: refresh_token_validity
         refresh_token_threshold: refresh_token_threshold
+        refresh_token_revoke_family_on_reuse: true
+        refresh_token_reuse_grace_period: refresh_token_reuse_grace_period
         include_claims_in_id_token: true
         signing_key: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         encryption_key: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
@@ -69787,6 +69806,18 @@ components:
           description: "When refreshing a token, if the refresh token is valid for\
             \ less than this duration, it will be renewed. When set to seconds=0,\
             \ token will always be renewed. (Format: hours=1;minutes=2;seconds=3)."
+          minLength: 1
+          type: string
+        refresh_token_revoke_family_on_reuse:
+          description: "When a refresh token which has already been rotated is used\
+            \ again, revoke all refresh and access tokens issued from the same authorization.\
+            \ Reuse indicates that the token may have been stolen."
+          type: boolean
+        refresh_token_reuse_grace_period:
+          description: "Allow the most recently rotated refresh token to be used again\
+            \ for this duration without revoking its family, for clients which retry\
+            \ or send concurrent refresh requests. Only applies when revoking the\
+            \ family on reuse is enabled. (Format: hours=1;minutes=2;seconds=3)."
           minLength: 1
           type: string
         include_claims_in_id_token:
@@ -76776,6 +76807,8 @@ components:
           access_token_validity: access_token_validity
           refresh_token_validity: refresh_token_validity
           refresh_token_threshold: refresh_token_threshold
+          refresh_token_revoke_family_on_reuse: true
+          refresh_token_reuse_grace_period: refresh_token_reuse_grace_period
           include_claims_in_id_token: true
           signing_key: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           encryption_key: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
@@ -76822,6 +76855,8 @@ components:
           access_token_validity: access_token_validity
           refresh_token_validity: refresh_token_validity
           refresh_token_threshold: refresh_token_threshold
+          refresh_token_revoke_family_on_reuse: true
+          refresh_token_reuse_grace_period: refresh_token_reuse_grace_period
           include_claims_in_id_token: true
           signing_key: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           encryption_key: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
@@ -85988,6 +86023,8 @@ components:
         access_token_validity: access_token_validity
         refresh_token_validity: refresh_token_validity
         refresh_token_threshold: refresh_token_threshold
+        refresh_token_revoke_family_on_reuse: true
+        refresh_token_reuse_grace_period: refresh_token_reuse_grace_period
         include_claims_in_id_token: true
         signing_key: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         encryption_key: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
@@ -86066,6 +86103,18 @@ components:
           description: "When refreshing a token, if the refresh token is valid for\
             \ less than this duration, it will be renewed. When set to seconds=0,\
             \ token will always be renewed. (Format: hours=1;minutes=2;seconds=3)."
+          minLength: 1
+          type: string
+        refresh_token_revoke_family_on_reuse:
+          description: "When a refresh token which has already been rotated is used\
+            \ again, revoke all refresh and access tokens issued from the same authorization.\
+            \ Reuse indicates that the token may have been stolen."
+          type: boolean
+        refresh_token_reuse_grace_period:
+          description: "Allow the most recently rotated refresh token to be used again\
+            \ for this duration without revoking its family, for clients which retry\
+            \ or send concurrent refresh requests. Only applies when revoking the\
+            \ family on reuse is enabled. (Format: hours=1;minutes=2;seconds=3)."
           minLength: 1
           type: string
         include_claims_in_id_token:
@@ -89716,6 +89765,7 @@ components:
             message: message
           - level: debug
             message: message
+          continuous_login_hold: true
         component: ak-stage-prompt
         response_errors:
           key:
@@ -91413,6 +91463,7 @@ components:
             message: message
           - level: debug
             message: message
+          continuous_login_hold: true
         component: xak-flow-redirect
         response_errors:
           key:
@@ -91422,6 +91473,7 @@ components:
             code: code
         to: to
         final_redirect: false
+        continuous_login_hold: true
       properties:
         flow_info:
           $ref: "#/components/schemas/ContextualFlowInfo"
@@ -91438,6 +91490,8 @@ components:
           type: string
         final_redirect:
           default: false
+          type: boolean
+        continuous_login_hold:
           type: boolean
       required:
       - to

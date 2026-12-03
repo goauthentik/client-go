@@ -72,6 +72,7 @@ Name | Type | Description | Notes
 **Fields** | [**[]StagePrompt**](StagePrompt.md) |  | 
 **To** | **string** |  | 
 **FinalRedirect** | Pointer to **bool** |  | [optional] [default to false]
+**ContinuousLoginHold** | Pointer to **bool** |  | [optional] 
 **ApplicationName** | Pointer to **string** |  | [optional] 
 **ApplicationLaunchUrl** | Pointer to **string** |  | [optional] 
 **InvalidationFlowUrl** | Pointer to **string** |  | [optional] 
@@ -1674,6 +1675,31 @@ SetFinalRedirect sets FinalRedirect field to given value.
 `func (o *ChallengeTypes) HasFinalRedirect() bool`
 
 HasFinalRedirect returns a boolean if a field has been set.
+
+### GetContinuousLoginHold
+
+`func (o *ChallengeTypes) GetContinuousLoginHold() bool`
+
+GetContinuousLoginHold returns the ContinuousLoginHold field if non-nil, zero value otherwise.
+
+### GetContinuousLoginHoldOk
+
+`func (o *ChallengeTypes) GetContinuousLoginHoldOk() (*bool, bool)`
+
+GetContinuousLoginHoldOk returns a tuple with the ContinuousLoginHold field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetContinuousLoginHold
+
+`func (o *ChallengeTypes) SetContinuousLoginHold(v bool)`
+
+SetContinuousLoginHold sets ContinuousLoginHold field to given value.
+
+### HasContinuousLoginHold
+
+`func (o *ChallengeTypes) HasContinuousLoginHold() bool`
+
+HasContinuousLoginHold returns a boolean if a field has been set.
 
 ### GetApplicationName
 
