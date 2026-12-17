@@ -3,7 +3,7 @@ authentik
 
 Making authentication simple.
 
-API version: 2026.11.0
+API version: 2026.11.1
 Contact: hello@goauthentik.io
 */
 
@@ -28,8 +28,8 @@ type UserExpirationRule struct {
 	// Measure inactivity from the last login or successful user activity.
 	ActivityBasis *ActivityBasisEnum `json:"activity_basis,omitempty"`
 	// Only expire members of this group (including descendant groups). Leave empty to apply to every user.
-	Group    NullableString          `json:"group,omitempty"`
-	GroupObj UserExpirationRuleGroup `json:"group_obj"`
+	Group    NullableString                  `json:"group,omitempty"`
+	GroupObj NullableUserExpirationRuleGroup `json:"group_obj"`
 	// Only expire users of these types. Service accounts are excluded by default.
 	UserTypes []UserTypeEnum `json:"user_types,omitempty"`
 	// How long a user may be inactive before they are expired.
@@ -53,7 +53,7 @@ type _UserExpirationRule UserExpirationRule
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUserExpirationRule(pbmUuid string, name string, groupObj UserExpirationRuleGroup) *UserExpirationRule {
+func NewUserExpirationRule(pbmUuid string, name string, groupObj NullableUserExpirationRuleGroup) *UserExpirationRule {
 	this := UserExpirationRule{}
 	this.PbmUuid = pbmUuid
 	this.Name = name
@@ -257,27 +257,29 @@ func (o *UserExpirationRule) UnsetGroup() {
 }
 
 // GetGroupObj returns the GroupObj field value
+// If the value is explicit nil, the zero value for UserExpirationRuleGroup will be returned
 func (o *UserExpirationRule) GetGroupObj() UserExpirationRuleGroup {
-	if o == nil {
+	if o == nil || o.GroupObj.Get() == nil {
 		var ret UserExpirationRuleGroup
 		return ret
 	}
 
-	return o.GroupObj
+	return *o.GroupObj.Get()
 }
 
 // GetGroupObjOk returns a tuple with the GroupObj field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *UserExpirationRule) GetGroupObjOk() (*UserExpirationRuleGroup, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.GroupObj, true
+	return o.GroupObj.Get(), o.GroupObj.IsSet()
 }
 
 // SetGroupObj sets field value
 func (o *UserExpirationRule) SetGroupObj(v UserExpirationRuleGroup) {
-	o.GroupObj = v
+	o.GroupObj.Set(&v)
 }
 
 // GetUserTypes returns the UserTypes field value if set, zero value otherwise.
@@ -603,7 +605,7 @@ func (o UserExpirationRule) ToMap() (map[string]interface{}, error) {
 	if o.Group.IsSet() {
 		toSerialize["group"] = o.Group.Get()
 	}
-	toSerialize["group_obj"] = o.GroupObj
+	toSerialize["group_obj"] = o.GroupObj.Get()
 	if !IsNil(o.UserTypes) {
 		toSerialize["user_types"] = o.UserTypes
 	}

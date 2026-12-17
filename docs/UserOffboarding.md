@@ -12,18 +12,18 @@ Name | Type | Description | Notes
 **RevokeSessions** | Pointer to **bool** | Revoke all of the user&#39;s sessions when offboarding. | [optional] 
 **RevokeTokens** | Pointer to **bool** | Revoke all of the user&#39;s tokens when offboarding. | [optional] 
 **Status** | [**OffboardingStatusEnum**](OffboardingStatusEnum.md) |  | [readonly] [default to OFFBOARDINGSTATUSENUM_PENDING]
-**CreatedByObj** | [**PartialUser**](PartialUser.md) |  | [readonly] 
+**CreatedByObj** | [**NullablePartialUser**](PartialUser.md) |  | [readonly] 
 **CreatedAt** | **time.Time** |  | [readonly] 
 **ExecutedAt** | **NullableTime** |  | [readonly] 
 **Rule** | **NullableString** |  | [readonly] 
-**RuleObj** | [**PartialUserExpirationRule**](PartialUserExpirationRule.md) |  | [readonly] 
+**RuleObj** | [**NullablePartialUserExpirationRule**](PartialUserExpirationRule.md) |  | [readonly] 
 **Generated** | **bool** |  | [readonly] 
 
 ## Methods
 
 ### NewUserOffboarding
 
-`func NewUserOffboarding(id string, user int32, userObj PartialUser, scheduledAt time.Time, status OffboardingStatusEnum, createdByObj PartialUser, createdAt time.Time, executedAt NullableTime, rule NullableString, ruleObj PartialUserExpirationRule, generated bool, ) *UserOffboarding`
+`func NewUserOffboarding(id string, user int32, userObj PartialUser, scheduledAt time.Time, status OffboardingStatusEnum, createdByObj NullablePartialUser, createdAt time.Time, executedAt NullableTime, rule NullableString, ruleObj NullablePartialUserExpirationRule, generated bool, ) *UserOffboarding`
 
 NewUserOffboarding instantiates a new UserOffboarding object
 This constructor will assign default values to properties that have it defined,
@@ -233,6 +233,16 @@ and a boolean to check if the value has been set.
 SetCreatedByObj sets CreatedByObj field to given value.
 
 
+### SetCreatedByObjNil
+
+`func (o *UserOffboarding) SetCreatedByObjNil(b bool)`
+
+ SetCreatedByObjNil sets the value for CreatedByObj to be an explicit nil
+
+### UnsetCreatedByObj
+`func (o *UserOffboarding) UnsetCreatedByObj()`
+
+UnsetCreatedByObj ensures that no value is present for CreatedByObj, not even an explicit nil
 ### GetCreatedAt
 
 `func (o *UserOffboarding) GetCreatedAt() time.Time`
@@ -333,6 +343,16 @@ and a boolean to check if the value has been set.
 SetRuleObj sets RuleObj field to given value.
 
 
+### SetRuleObjNil
+
+`func (o *UserOffboarding) SetRuleObjNil(b bool)`
+
+ SetRuleObjNil sets the value for RuleObj to be an explicit nil
+
+### UnsetRuleObj
+`func (o *UserOffboarding) UnsetRuleObj()`
+
+UnsetRuleObj ensures that no value is present for RuleObj, not even an explicit nil
 ### GetGenerated
 
 `func (o *UserOffboarding) GetGenerated() bool`

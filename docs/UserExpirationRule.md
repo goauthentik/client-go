@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Enabled** | Pointer to **bool** |  | [optional] 
 **ActivityBasis** | Pointer to [**ActivityBasisEnum**](ActivityBasisEnum.md) | Measure inactivity from the last login or successful user activity. | [optional] 
 **Group** | Pointer to **NullableString** | Only expire members of this group (including descendant groups). Leave empty to apply to every user. | [optional] 
-**GroupObj** | [**UserExpirationRuleGroup**](UserExpirationRuleGroup.md) |  | [readonly] 
+**GroupObj** | [**NullableUserExpirationRuleGroup**](UserExpirationRuleGroup.md) |  | [readonly] 
 **UserTypes** | Pointer to [**[]UserTypeEnum**](UserTypeEnum.md) | Only expire users of these types. Service accounts are excluded by default. | [optional] 
 **InactivityDuration** | Pointer to **string** | How long a user may be inactive before they are expired. | [optional] 
 **Action** | Pointer to [**OffboardingActionEnum**](OffboardingActionEnum.md) |  | [optional] 
@@ -25,7 +25,7 @@ Name | Type | Description | Notes
 
 ### NewUserExpirationRule
 
-`func NewUserExpirationRule(pbmUuid string, name string, groupObj UserExpirationRuleGroup, ) *UserExpirationRule`
+`func NewUserExpirationRule(pbmUuid string, name string, groupObj NullableUserExpirationRuleGroup, ) *UserExpirationRule`
 
 NewUserExpirationRule instantiates a new UserExpirationRule object
 This constructor will assign default values to properties that have it defined,
@@ -210,6 +210,16 @@ and a boolean to check if the value has been set.
 SetGroupObj sets GroupObj field to given value.
 
 
+### SetGroupObjNil
+
+`func (o *UserExpirationRule) SetGroupObjNil(b bool)`
+
+ SetGroupObjNil sets the value for GroupObj to be an explicit nil
+
+### UnsetGroupObj
+`func (o *UserExpirationRule) UnsetGroupObj()`
+
+UnsetGroupObj ensures that no value is present for GroupObj, not even an explicit nil
 ### GetUserTypes
 
 `func (o *UserExpirationRule) GetUserTypes() []UserTypeEnum`

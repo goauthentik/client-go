@@ -7,7 +7,7 @@ info:
     name: MIT
     url: https://github.com/goauthentik/authentik/blob/main/LICENSE
   title: authentik
-  version: 2026.11.0
+  version: 2026.11.1
 servers:
 - url: /api/v3
 paths:
@@ -97562,6 +97562,7 @@ components:
         group_obj:
           allOf:
           - $ref: "#/components/schemas/UserExpirationRuleGroup"
+          nullable: true
           readOnly: true
         user_types:
           description: Only expire users of these types. Service accounts are excluded
@@ -98358,6 +98359,7 @@ components:
         created_by_obj:
           allOf:
           - $ref: "#/components/schemas/PartialUser"
+          nullable: true
           readOnly: true
         created_at:
           format: date-time
@@ -98376,6 +98378,7 @@ components:
         rule_obj:
           allOf:
           - $ref: "#/components/schemas/PartialUserExpirationRule"
+          nullable: true
           readOnly: true
         generated:
           readOnly: true

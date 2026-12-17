@@ -3,7 +3,7 @@ authentik
 
 Making authentication simple.
 
-API version: 2026.11.0
+API version: 2026.11.1
 Contact: hello@goauthentik.io
 */
 
@@ -31,14 +31,14 @@ type UserOffboarding struct {
 	// Revoke all of the user's sessions when offboarding.
 	RevokeSessions *bool `json:"revoke_sessions,omitempty"`
 	// Revoke all of the user's tokens when offboarding.
-	RevokeTokens         *bool                     `json:"revoke_tokens,omitempty"`
-	Status               OffboardingStatusEnum     `json:"status"`
-	CreatedByObj         PartialUser               `json:"created_by_obj"`
-	CreatedAt            time.Time                 `json:"created_at"`
-	ExecutedAt           NullableTime              `json:"executed_at"`
-	Rule                 NullableString            `json:"rule"`
-	RuleObj              PartialUserExpirationRule `json:"rule_obj"`
-	Generated            bool                      `json:"generated"`
+	RevokeTokens         *bool                             `json:"revoke_tokens,omitempty"`
+	Status               OffboardingStatusEnum             `json:"status"`
+	CreatedByObj         NullablePartialUser               `json:"created_by_obj"`
+	CreatedAt            time.Time                         `json:"created_at"`
+	ExecutedAt           NullableTime                      `json:"executed_at"`
+	Rule                 NullableString                    `json:"rule"`
+	RuleObj              NullablePartialUserExpirationRule `json:"rule_obj"`
+	Generated            bool                              `json:"generated"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -48,7 +48,7 @@ type _UserOffboarding UserOffboarding
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUserOffboarding(id string, user int32, userObj PartialUser, scheduledAt time.Time, status OffboardingStatusEnum, createdByObj PartialUser, createdAt time.Time, executedAt NullableTime, rule NullableString, ruleObj PartialUserExpirationRule, generated bool) *UserOffboarding {
+func NewUserOffboarding(id string, user int32, userObj PartialUser, scheduledAt time.Time, status OffboardingStatusEnum, createdByObj NullablePartialUser, createdAt time.Time, executedAt NullableTime, rule NullableString, ruleObj NullablePartialUserExpirationRule, generated bool) *UserOffboarding {
 	this := UserOffboarding{}
 	this.Id = id
 	this.User = user
@@ -289,27 +289,29 @@ func (o *UserOffboarding) SetStatus(v OffboardingStatusEnum) {
 }
 
 // GetCreatedByObj returns the CreatedByObj field value
+// If the value is explicit nil, the zero value for PartialUser will be returned
 func (o *UserOffboarding) GetCreatedByObj() PartialUser {
-	if o == nil {
+	if o == nil || o.CreatedByObj.Get() == nil {
 		var ret PartialUser
 		return ret
 	}
 
-	return o.CreatedByObj
+	return *o.CreatedByObj.Get()
 }
 
 // GetCreatedByObjOk returns a tuple with the CreatedByObj field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *UserOffboarding) GetCreatedByObjOk() (*PartialUser, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.CreatedByObj, true
+	return o.CreatedByObj.Get(), o.CreatedByObj.IsSet()
 }
 
 // SetCreatedByObj sets field value
 func (o *UserOffboarding) SetCreatedByObj(v PartialUser) {
-	o.CreatedByObj = v
+	o.CreatedByObj.Set(&v)
 }
 
 // GetCreatedAt returns the CreatedAt field value
@@ -389,27 +391,29 @@ func (o *UserOffboarding) SetRule(v string) {
 }
 
 // GetRuleObj returns the RuleObj field value
+// If the value is explicit nil, the zero value for PartialUserExpirationRule will be returned
 func (o *UserOffboarding) GetRuleObj() PartialUserExpirationRule {
-	if o == nil {
+	if o == nil || o.RuleObj.Get() == nil {
 		var ret PartialUserExpirationRule
 		return ret
 	}
 
-	return o.RuleObj
+	return *o.RuleObj.Get()
 }
 
 // GetRuleObjOk returns a tuple with the RuleObj field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *UserOffboarding) GetRuleObjOk() (*PartialUserExpirationRule, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.RuleObj, true
+	return o.RuleObj.Get(), o.RuleObj.IsSet()
 }
 
 // SetRuleObj sets field value
 func (o *UserOffboarding) SetRuleObj(v PartialUserExpirationRule) {
-	o.RuleObj = v
+	o.RuleObj.Set(&v)
 }
 
 // GetGenerated returns the Generated field value
@@ -460,11 +464,11 @@ func (o UserOffboarding) ToMap() (map[string]interface{}, error) {
 		toSerialize["revoke_tokens"] = o.RevokeTokens
 	}
 	toSerialize["status"] = o.Status
-	toSerialize["created_by_obj"] = o.CreatedByObj
+	toSerialize["created_by_obj"] = o.CreatedByObj.Get()
 	toSerialize["created_at"] = o.CreatedAt
 	toSerialize["executed_at"] = o.ExecutedAt.Get()
 	toSerialize["rule"] = o.Rule.Get()
-	toSerialize["rule_obj"] = o.RuleObj
+	toSerialize["rule_obj"] = o.RuleObj.Get()
 	toSerialize["generated"] = o.Generated
 
 	for key, value := range o.AdditionalProperties {
